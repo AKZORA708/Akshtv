@@ -1,0 +1,6 @@
+{
+  "name": "AkshxTV",
+  "description": "Glassmorphic live TV streaming app featuring Indian and global free-to-air channels, animated glass UI, real HLS playback, country/category filters, search, and favorites.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

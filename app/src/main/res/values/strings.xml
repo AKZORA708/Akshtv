@@ -72,4 +72,10 @@
     <string name="label_feed_status_live">Live Directory Synced</string>
     <string name="label_feed_status_cached">Built-in Curated + Live Sync</string>
     <string name="label_stream_latency">HLS • Adaptive</string>
+    <string name="splash_developed_by">DEVELOPED BY</string>
+    <string name="splash_developer_name">AKASH KUMAR</string>
+    <string name="splash_developer_role">Creative Developer • Tech Enthusiast</string>
+    <string name="splash_skip">Skip</string>
+    <string name="fx_replay_splash_title">Replay Holographic Intro</string>
+    <string name="fx_replay_splash_subtitle">Preview the Akash Kumar startup reveal</string>
 </resources>

@@ -58,6 +58,7 @@ import com.example.ui.theme.paletteForPreset
 fun FxStudioScreen(
     settings: GlassFxSettings,
     onUpdateSettings: (GlassFxSettings) -> Unit,
+    onReplaySplash: () -> Unit,
     bottomPadding: PaddingValues,
     modifier: Modifier = Modifier
 ) {
@@ -281,6 +282,60 @@ fun FxStudioScreen(
                         onCheckedChange = { onUpdateSettings(settings.copy(compactDataMode = it)) },
                         testTag = "fx_datasaver_toggle"
                     )
+                }
+            }
+        }
+
+        // Replay Developer Holographic Intro card
+        item(key = "replay_intro") {
+            GlassCard(
+                shape = RoundedCornerShape(22.dp),
+                highlighted = true,
+                accentColor = palette.primary,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(onClick = onReplaySplash)
+                    .testTag("fx_replay_splash_button")
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    modifier = Modifier.fillMaxWidth().padding(18.dp)
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier
+                                .size(40.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(palette.primary.copy(alpha = 0.2f))
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.PlayCircleOutline,
+                                contentDescription = null,
+                                tint = palette.primary,
+                                modifier = Modifier.size(22.dp)
+                            )
+                        }
+                        Spacer(Modifier.width(12.dp))
+                        Column {
+                            Text(
+                                text = stringResource(R.string.fx_replay_splash_title),
+                                style = MaterialTheme.typography.titleSmall,
+                                color = PureFrostWhite,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            Text(
+                                text = stringResource(R.string.fx_replay_splash_subtitle),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MistSecondary
+                            )
+                        }
+                    }
+                    GlassBadge(text = "PLAY", color = palette.primary)
                 }
             }
         }

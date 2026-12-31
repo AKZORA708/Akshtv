@@ -9,8 +9,11 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
@@ -23,6 +26,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -39,6 +45,7 @@ import com.example.ui.components.AmbientGlassBackdrop
 import com.example.ui.components.FloatingGlassBottomBar
 import com.example.ui.components.GlassNavigationRail
 import com.example.ui.components.LivePlayerSurface
+import com.example.ui.screens.DeveloperSplashScreen
 import com.example.ui.screens.ExploreScreen
 import com.example.ui.screens.FavoritesScreen
 import com.example.ui.screens.FxStudioScreen
@@ -83,6 +90,7 @@ private fun AkshxTvApp(viewModel: AkshxTvViewModel) {
     val fxSettings by viewModel.fxSettings.collectAsStateWithLifecycle()
     val isFullscreen by viewModel.isFullscreen.collectAsStateWithLifecycle()
     val showAddCustom by viewModel.showAddCustomDialog.collectAsStateWithLifecycle()
+    var showSplash by rememberSaveable { mutableStateOf(true) }
 
     val view = LocalView.current
     DisposableEffect(isFullscreen) {
@@ -219,6 +227,7 @@ private fun AkshxTvApp(viewModel: AkshxTvViewModel) {
                                         NavTab.STUDIO -> FxStudioScreen(
                                             settings = fxSettings,
                                             onUpdateSettings = viewModel::updateFxSettings,
+                                            onReplaySplash = { showSplash = true },
                                             bottomPadding = innerPadding
                                         )
                                     }
@@ -243,6 +252,16 @@ private fun AkshxTvApp(viewModel: AkshxTvViewModel) {
                     onAdd = viewModel::addCustomChannel
                 )
             }
+        }
+
+        AnimatedVisibility(
+            visible = showSplash,
+            enter = fadeIn(tween(260)),
+            exit = fadeOut(tween(420))
+        ) {
+            DeveloperSplashScreen(
+                onFinished = { showSplash = false }
+            )
         }
     }
 }

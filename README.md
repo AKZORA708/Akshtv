@@ -25,7 +25,7 @@ AKSHTV is a futuristic, dark glassmorphic Android OTT entertainment ecosystem bu
    - Cloud Firestore & Google Sign-In are already configured and deployed (`gen-lang-client-0584268102`).
    - Features requiring manual Firebase Console setup if desired later: Email/Password auth, Firebase Storage uploads, Cloud Functions, and FCM push notifications.
 3. **Debug APK:**
-   - Built APK output: `releases/AKSHTV-debug.apk`.
+   - Built APK output: `release/AKSHTV-debug.apk`.
 
 ## Legal & Policy Notes
 AKSHTV strictly respects content provider rights. It never bypasses DRM, paywalls, authentication, or regional restrictions, and never scrapes protected OTT APIs. Only rights-validated open movies and public broadcasts display a `FREE` badge.

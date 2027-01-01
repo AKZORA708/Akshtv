@@ -1,9 +1,12 @@
-name: Build AKSHTV APK
+name: Build and Release AKSHTV APK
 
 on:
   push:
     branches: [ main, master ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -40,9 +43,23 @@ jobs:
       - name: Build Debug APK
         run: ./gradlew :app:assembleDebug --no-daemon
 
-      - name: Upload AKSHTV Debug APK
+      - name: Copy APK to release name
+        run: |
+          mkdir -p release
+          cp app/build/outputs/apk/debug/app-debug.apk release/AKSHTV-debug.apk
+
+      - name: Upload AKSHTV Debug APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: AKSHTV-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: release/AKSHTV-debug.apk
           retention-days: 30
+
+      - name: Publish to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: AKSHTV Latest APK
+          body: Automated debug APK build for AKSHTV (Developed by Akash Kumar).
+          files: release/AKSHTV-debug.apk
+          make_latest: true

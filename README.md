@@ -1,35 +1,31 @@
-# AkshxTV
+# AKSHTV — One App. Endless Entertainment.
 
-A native Android live TV streaming app (Kotlin, Jetpack Compose, Material 3, Media3 ExoPlayer) featuring animated glassmorphism effects, live Indian (`IN`) and global free-to-air HLS streams, and a real-time optical FX Studio.
+**Developed by Akash Kumar** (`Creative Developer • Tech Enthusiast`)
 
-## Download APK
+AKSHTV is a futuristic, dark glassmorphic Android OTT entertainment ecosystem built with **Kotlin**, **Jetpack Compose (Material 3)**, **Firebase Auth (Google Sign-In)**, **Cloud Firestore**, **Room**, **Retrofit/Moshi (TMDB)**, and **Media3 ExoPlayer (HLS / DASH / MP4)**.
 
-The pre-built debug APK is available in a separate folder:
+## Features Implemented
+- **Holographic Developer Splash Screen:** Preserves Akash Kumar's original photograph with animated electric-blue/cyan holographic scanline reveal and `"Your Entertainment Universe"` subtitle.
+- **4-Page Onboarding:** Explains multi-platform discovery, legal free content, cloud watchlist, and cross-device continue watching.
+- **Google Sign-In & Cloud Sync:** Secured via Jetpack Credential Manager (`GetSignInWithGoogleOption`) and Firebase Firestore (named database `ai-studio-android-akshxtvl-cd404ee6-7f06-4c6f-afa4-6ee50a8add03`) for profiles, Watchlist, Watch History / Continue Watching, catalog movies, hero banners, and reports.
+- **5-Tab Glass Navigation (Adaptive Phone Bar + Tablet Rail):** `Home`, `Explore`, `OTT Hub`, `My List`, `Profile`.
+- **TMDB Live Discovery Integration:** Connects via `BuildConfig.TMDB_API_KEY` (with Room offline caching and a clean configuration card when missing — no fake movie listings).
+- **OTT Universe Hub:** Official directory with legal Android deep-links & HTTPS fallback for JioHotstar, Netflix, Amazon Prime Video, SonyLIV, ZEE5, Apple TV, YouTube, and MX Player.
+- **Free Entertainment Zone:** Strictly verified `FREE` Creative Commons open movies (Big Buck Bunny, Sintel, Tears of Steel, Elephants Dream) and official free public news HLS streams (DD News, WION, DW News, NHK World, France 24, Al Jazeera).
+- **Built-in Media3 ExoPlayer:** Supports HLS, DASH, and progressive MP4 with play/pause, seek bar, ±10s skip, brightness slider, mute, playback speed (`0.5x–2.0x`), subtitle toggle, landscape toggle, Picture-in-Picture (API 26+), next/previous, and automatic Firestore watch progress sync.
+- **Role-Gated Admin Dashboard:** Strictly gated to verified admins (`kumarlover4205@gmail.com` or `/admins/{uid}`) to manage catalog titles, hero banners, and user content reports.
+- **Multi-Language Support:** English (`values/strings.xml`) and Hindi (`values-hi/strings.xml`).
+- **Glass & FX Studio:** Live glass density, aurora glow, shimmer, particle, data saver, and splash replay controls.
 
-- [`releases/AkshxTV-debug.apk`](releases/AkshxTV-debug.apk)
+## Setup Instructions
+1. **TMDB API Key (Optional for live movies/TV catalog):**
+   - Get a free v3 API key from [themoviedb.org](https://www.themoviedb.org/settings/api).
+   - Add `TMDB_API_KEY` securely in the **Secrets panel in AI Studio** (do not use `local.properties`).
+2. **Firebase Provisioning:**
+   - Cloud Firestore & Google Sign-In are already configured and deployed (`gen-lang-client-0584268102`).
+   - Features requiring manual Firebase Console setup if desired later: Email/Password auth, Firebase Storage uploads, Cloud Functions, and FCM push notifications.
+3. **Debug APK:**
+   - Built APK output: `releases/AKSHTV-debug.apk`.
 
-## Project Structure
-
-- `releases/` — Pre-built installable APK (`AkshxTV-debug.apk`)
-- `app/src/main/java/com/example/`
-  - `MainActivity.kt` — Edge-to-edge app entry, fullscreen video & adaptive navigation
-  - `AkshxTvViewModel.kt` — State management, channel filtering, player & FX coordination
-  - `data/` — Domain models, M3U playlist parser, curated HLS streams, IPTV-org repository, DataStore preferences
-  - `player/` — Media3 ExoPlayer HLS streaming controller
-  - `ui/theme/` — Color palettes (4 optical FX presets), bundled Google Fonts typography, theme provider
-  - `ui/components/` — Glassmorphism backdrop, frosted cards, live player overlay, channel cards, floating glass nav, custom stream dialog
-  - `ui/screens/` — `LiveScreen`, `ExploreScreen`, `FavoritesScreen`, `FxStudioScreen`
-- `app/src/main/res/` — Adaptive launcher icons, artwork drawables, bundled fonts (`Outfit`, `Plus Jakarta Sans`, `JetBrains Mono`), string resources
-
-## Features
-
-- **Live TV Player**: Real HLS adaptive playback with play/pause, mute, next/previous zapping, fullscreen landscape mode, buffering indicator, and reconnect UI.
-- **India (`IN`) Default & Global Regions**: Switches between India, USA, UK, Japan, Korea, and Global free-to-air channels with real-time playlist syncing.
-- **Saved Deck & Custom Streams**: Pin favorite channels, track recently watched feeds, and add custom `.m3u8` URLs.
-- **Glass & FX Studio**: Customize optical themes (`Aurora Glass`, `Neon Prism`, `Obsidian Frost`, `Solar Ember`), frost opacity, ambient glow, prism edge shimmer, drifting particles, and cinema vignette live.
-
-## Build from Source
-
-```bash
-./gradlew :app:assembleDebug
-```
+## Legal & Policy Notes
+AKSHTV strictly respects content provider rights. It never bypasses DRM, paywalls, authentication, or regional restrictions, and never scrapes protected OTT APIs. Only rights-validated open movies and public broadcasts display a `FREE` badge.

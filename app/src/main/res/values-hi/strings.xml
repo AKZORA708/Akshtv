@@ -1,0 +1,91 @@
+<resources>
+    <string name="app_name">AKSHTV</string>
+    <string name="brand_tagline">एक ऐप। अनंत मनोरंजन।</string>
+    <string name="splash_universe">आपका मनोरंजन ब्रह्मांड</string>
+    <string name="splash_developed_by">DEVELOPED BY</string>
+    <string name="splash_developer_name">AKASH KUMAR</string>
+    <string name="splash_developer_role">Creative Developer • Tech Enthusiast</string>
+    <string name="splash_skip">छोड़ें</string>
+
+    <string name="nav_home">होम</string>
+    <string name="nav_explore">खोजें</string>
+    <string name="nav_ott">OTT हब</string>
+    <string name="nav_mylist">मेरी सूची</string>
+    <string name="nav_profile">प्रोफ़ाइल</string>
+
+    <string name="auth_title">AKSHTV में आपका स्वागत है</string>
+    <string name="auth_subtitle">एक ऐप। अनंत मनोरंजन। अपनी वॉचलिस्ट, इतिहास और पसंद को सभी डिवाइस पर सुरक्षित रूप से सिंक करने के लिए Google से साइन इन करें।</string>
+    <string name="auth_google_button">Google से साइन इन करें</string>
+    <string name="auth_legal_note">केवल कानूनी खोज और अधिकृत प्लेबैक। AKSHTV सभी प्लेटफॉर्म के अधिकारों का सम्मान करता है।</string>
+
+    <string name="action_watch_now">अभी देखें</string>
+    <string name="action_more_info">अधिक जानकारी</string>
+    <string name="action_watchlist_add">वॉचलिस्ट में जोड़ें</string>
+    <string name="action_watchlist_added">वॉचलिस्ट में है</string>
+    <string name="action_trailer">ट्रेलर देखें</string>
+    <string name="action_share">शेयर करें</string>
+    <string name="action_report">समस्या बताएं</string>
+    <string name="action_retry">पुनः प्रयास</string>
+    <string name="action_get_started">शुरू करें</string>
+    <string name="action_next">आगे</string>
+    <string name="action_back">पीछे</string>
+    <string name="action_logout">साइन आउट</string>
+    <string name="action_save">सहेजें</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_delete">हटाएं</string>
+    <string name="action_add">स्ट्रीम जोड़ें</string>
+
+    <string name="badge_live">लाइव</string>
+    <string name="badge_free">मुफ़्त</string>
+    <string name="badge_sub">सदस्यता</string>
+    <string name="badge_rent">किराया</string>
+    <string name="badge_hd">HD</string>
+
+    <string name="search_hint">फ़िल्में, सीरीज़, कलाकार, शैली, OTT खोजें…</string>
+    <string name="tmdb_missing_title">लाइव मूवी और टीवी कैटलॉग के लिए TMDB API जोड़ें</string>
+    <string name="tmdb_missing_desc">ट्रेंडिंग फ़िल्में, सीरीज़, कलाकार, ट्रेलर और भारतीय OTT उपलब्धता अनलॉक करने के लिए AI Studio Secrets पैनल में TMDB_API_KEY जोड़ें।</string>
+
+    <string name="studio_title">ग्लास और FX स्टूडियो</string>
+    <string name="studio_subtitle">ग्लास प्रभाव, चमक और प्लेबैक सेटिंग्स बदलें</string>
+    <string name="fx_blur_label">फ्रॉस्ट घनत्व</string>
+    <string name="fx_glow_label">ऑरोरा चमक</string>
+    <string name="fx_shimmer_label">प्रिज्म एज शिमर</string>
+    <string name="fx_particles_label">पार्टिकल प्रभाव</string>
+    <string name="fx_scanlines_label">सिनेमा विगनेट</string>
+    <string name="fx_autoplay_label">चयन पर ऑटो-प्ले</string>
+    <string name="fx_datasaver_label">डेटा सेवर (480p)</string>
+    <string name="fx_replay_splash_title">होलोग्राफिक इंट्रो फिर से देखें</string>
+    <string name="fx_replay_splash_subtitle">आकाश कुमार स्टार्टअप रिवील देखें</string>
+
+    <string name="custom_stream_dialog_title">अधिकृत स्ट्रीम URL जोड़ें</string>
+    <string name="custom_stream_name_hint">चैनल या फ़िल्म का नाम</string>
+    <string name="custom_stream_url_hint">HLS / DASH / MP4 URL (https://…)</string>
+    <string name="custom_stream_cat_hint">श्रेणी (जैसे, समाचार, डॉक्यूमेंट्री)</string>
+
+    <string name="admin_title">एडमिन डैशबोर्ड</string>
+    <string name="admin_subtitle">कैटलॉग टाइटल, बैनर और रिपोर्ट प्रबंधित करें</string>
+    <string name="section_continue_watching">देखना जारी रखें</string>
+    <string name="section_free_to_watch">मुफ़्त देखें</string>
+    <string name="section_trending">अभी ट्रेंडिंग</string>
+    <string name="section_popular_movies">लोकप्रिय फ़िल्में</string>
+    <string name="section_popular_tv">लोकप्रिय टीवी शो</string>
+    <string name="section_top_rated">टॉप रेटेड फ़िल्में</string>
+    <string name="section_popular_india">भारत में लोकप्रिय</string>
+    <string name="section_action">एक्शन और एडवेंचर</string>
+    <string name="section_scifi">साइंस-फ़िक्शन</string>
+    <string name="section_comedy">कॉमेडी</string>
+    <string name="section_docs">डॉक्यूमेंट्री</string>
+    <string name="section_catalog">AKSHTV कैटलॉग</string>
+    <string name="ott_hub_title">OTT यूनिवर्स</string>
+    <string name="ott_hub_subtitle">शीर्ष प्लेटफॉर्म के आधिकारिक लिंक और डीप-लिंक</string>
+    <string name="mylist_title">मेरी सूची</string>
+    <string name="mylist_subtitle">आपकी क्लाउड-सिंक वॉचलिस्ट, इतिहास और कस्टम स्ट्रीम</string>
+    <string name="profile_title">प्रोफ़ाइल और सेटिंग्स</string>
+    <string name="profile_subtitle">खाता, भाषा, प्लेबैक और थीम</string>
+    <string name="settings_language">पसंदीदा भाषा</string>
+    <string name="settings_notifications">नए रिलीज़ नोटिफिकेशन</string>
+    <string name="settings_privacy">गोपनीयता नीति</string>
+    <string name="settings_terms">सेवा की शर्तें</string>
+    <string name="settings_help">सहायता और समर्थन</string>
+    <string name="settings_about">AKSHTV के बारे में</string>
+</resources>

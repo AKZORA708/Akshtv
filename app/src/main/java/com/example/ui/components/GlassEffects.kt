@@ -377,20 +377,20 @@ fun BrandWordmark(modifier: Modifier = Modifier) {
         Spacer(Modifier.width(10.dp))
         Row(verticalAlignment = Alignment.Bottom) {
             Text(
-                text = "akshx",
+                text = "AKSH",
                 fontFamily = OutfitFontFamily,
                 fontWeight = FontWeight.ExtraBold,
-                fontSize = 23.sp,
-                letterSpacing = (-0.8).sp,
+                fontSize = 21.sp,
+                letterSpacing = 1.2.sp,
                 color = PureFrostWhite
             )
             Text(
-                text = "tv",
+                text = "TV",
                 fontFamily = OutfitFontFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 23.sp,
-                letterSpacing = (-0.6).sp,
-                color = palette.primary
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 21.sp,
+                letterSpacing = 1.2.sp,
+                color = palette.secondary
             )
         }
     }

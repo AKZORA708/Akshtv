@@ -1,0 +1,255 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Helpers ---
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        (request.auth.token.email == 'kumarlover4205@gmail.com' && request.auth.token.email_verified == true)
+      );
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || data[field] == null || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+             data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+             isOptionalString(data, 'avatarUrl', 600) &&
+             data.preferredLanguage in ['en', 'hi', 'ta', 'te', 'mr'] &&
+             (!('favouriteGenres' in data) || (
+               data.favouriteGenres is list &&
+               data.favouriteGenres.size() <= 10 &&
+               (data.favouriteGenres.size() == 0 || data.favouriteGenres[0] is string)
+             )) &&
+             (!('notificationsEnabled' in data) || data.notificationsEnabled is bool) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidMovieItem(data) {
+      return data.title is string && data.title.size() >= 1 && data.title.size() <= 140 &&
+             data.description is string && data.description.size() <= 2000 &&
+             data.mediaType in ['MOVIE', 'SERIES', 'LIVE', 'DOCUMENTARY'] &&
+             isOptionalString(data, 'posterUrl', 600) &&
+             isOptionalString(data, 'backdropUrl', 600) &&
+             isOptionalString(data, 'streamUrl', 800) &&
+             isOptionalString(data, 'trailerUrl', 600) &&
+             data.releaseYear is int && data.releaseYear >= 1888 && data.releaseYear <= 2035 &&
+             (!('runtimeMinutes' in data) || (data.runtimeMinutes is int && data.runtimeMinutes >= 0 && data.runtimeMinutes <= 1200)) &&
+             (!('rating' in data) || ((data.rating is float || data.rating is int) && data.rating >= 0 && data.rating <= 10)) &&
+             isOptionalString(data, 'ratingSource', 60) &&
+             (!('genres' in data) || (
+               data.genres is list && data.genres.size() <= 8 &&
+               (data.genres.size() == 0 || data.genres[0] is string)
+             )) &&
+             isOptionalString(data, 'director', 120) &&
+             isOptionalString(data, 'language', 40) &&
+             data.accessType in ['FREE', 'SUBSCRIPTION', 'RENT', 'LINK_ONLY'] &&
+             isOptionalString(data, 'providerId', 60) &&
+             isOptionalString(data, 'officialWatchUrl', 800) &&
+             (!('featured' in data) || data.featured is bool) &&
+             data.createdBy is string && data.createdBy.size() <= 128 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidHeroBanner(data) {
+      return data.title is string && data.title.size() >= 1 && data.title.size() <= 140 &&
+             isOptionalString(data, 'subtitle', 300) &&
+             data.imageUrl is string && data.imageUrl.size() >= 5 && data.imageUrl.size() <= 800 &&
+             data.contentId is string && data.contentId.size() >= 1 && data.contentId.size() <= 128 &&
+             data.active is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidWatchlistEntry(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.contentId is string && isValidId(data.contentId) &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+             data.mediaType in ['MOVIE', 'SERIES', 'LIVE', 'DOCUMENTARY'] &&
+             isOptionalString(data, 'posterUrl', 600) &&
+             isOptionalString(data, 'backdropUrl', 600) &&
+             (!('releaseYear' in data) || (data.releaseYear is int && data.releaseYear >= 0 && data.releaseYear <= 2035)) &&
+             (!('rating' in data) || ((data.rating is float || data.rating is int) && data.rating >= 0 && data.rating <= 10)) &&
+             data.accessType in ['FREE', 'SUBSCRIPTION', 'RENT', 'LINK_ONLY'] &&
+             isValidTimestamp(data.addedAt);
+    }
+
+    function isValidWatchHistoryEntry(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.contentId is string && isValidId(data.contentId) &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+             data.mediaType in ['MOVIE', 'SERIES', 'LIVE', 'DOCUMENTARY'] &&
+             isOptionalString(data, 'posterUrl', 600) &&
+             isOptionalString(data, 'streamUrl', 800) &&
+             data.progressMs is int && data.progressMs >= 0 &&
+             data.durationMs is int && data.durationMs >= 0 &&
+             isValidTimestamp(data.lastWatchedAt);
+    }
+
+    function isValidContentReport(data) {
+      return data.userId is string && data.userId.size() <= 128 &&
+             data.contentId is string && data.contentId.size() >= 1 && data.contentId.size() <= 128 &&
+             data.contentTitle is string && data.contentTitle.size() >= 1 && data.contentTitle.size() <= 160 &&
+             data.reason is string && data.reason.size() >= 3 && data.reason.size() <= 500 &&
+             data.status in ['OPEN', 'RESOLVED', 'DISMISSED'] &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    // --- Collection Rules ---
+
+    // Admins table is strictly read-only for the authenticated user to verify own role
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && request.auth.uid == adminId;
+      allow list, write: if false;
+    }
+
+    // User profiles: strict PII isolation to owner or admin
+    match /users/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll(['userId', 'name', 'email', 'preferredLanguage', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'name', 'email', 'avatarUrl', 'preferredLanguage', 'favouriteGenres', 'notificationsEnabled', 'createdAt', 'updatedAt']) &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['name', 'avatarUrl', 'preferredLanguage', 'favouriteGenres', 'notificationsEnabled', 'updatedAt']);
+
+      allow delete: if isOwner(userId);
+
+      // Watchlist subcollection scoped strictly to owner
+      match /watchlist/{contentId} {
+        allow get: if isOwner(userId) && isValidId(contentId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidId(contentId) &&
+                         incoming().keys().hasAll(['userId', 'contentId', 'title', 'mediaType', 'accessType', 'addedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'contentId', 'title', 'mediaType', 'posterUrl', 'backdropUrl', 'releaseYear', 'rating', 'accessType', 'addedAt']) &&
+                         isValidWatchlistEntry(incoming(), userId);
+        allow update: if isOwner(userId) &&
+                         isValidId(contentId) &&
+                         isValidWatchlistEntry(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().contentId == existing().contentId &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'posterUrl', 'backdropUrl', 'releaseYear', 'rating', 'accessType', 'addedAt']);
+        allow delete: if isOwner(userId) && isValidId(contentId);
+      }
+
+      // Watch history / continue watching subcollection scoped strictly to owner
+      match /history/{contentId} {
+        allow get: if isOwner(userId) && isValidId(contentId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidId(contentId) &&
+                         incoming().keys().hasAll(['userId', 'contentId', 'title', 'mediaType', 'progressMs', 'durationMs', 'lastWatchedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'contentId', 'title', 'mediaType', 'posterUrl', 'streamUrl', 'progressMs', 'durationMs', 'lastWatchedAt']) &&
+                         isValidWatchHistoryEntry(incoming(), userId);
+        allow update: if isOwner(userId) &&
+                         isValidId(contentId) &&
+                         isValidWatchHistoryEntry(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().contentId == existing().contentId &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'posterUrl', 'streamUrl', 'progressMs', 'durationMs', 'lastWatchedAt']);
+        allow delete: if isOwner(userId) && isValidId(contentId);
+      }
+    }
+
+    // Catalog Movies: readable by signed-in users, managed exclusively by Admins
+    match /movies/{movieId} {
+      allow get: if isSignedIn() && isValidId(movieId);
+      allow list: if isSignedIn();
+      allow create: if isAdmin() &&
+                       isValidId(movieId) &&
+                       incoming().createdBy == request.auth.uid &&
+                       incoming().keys().hasAll(['title', 'description', 'mediaType', 'releaseYear', 'accessType', 'createdBy', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['title', 'description', 'mediaType', 'posterUrl', 'backdropUrl', 'streamUrl', 'trailerUrl', 'releaseYear', 'runtimeMinutes', 'rating', 'ratingSource', 'genres', 'director', 'language', 'accessType', 'providerId', 'officialWatchUrl', 'featured', 'createdBy', 'createdAt', 'updatedAt']) &&
+                       isValidMovieItem(incoming());
+      allow update: if isAdmin() &&
+                       isValidId(movieId) &&
+                       isValidMovieItem(incoming()) &&
+                       incoming().createdBy == existing().createdBy &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'mediaType', 'posterUrl', 'backdropUrl', 'streamUrl', 'trailerUrl', 'releaseYear', 'runtimeMinutes', 'rating', 'ratingSource', 'genres', 'director', 'language', 'accessType', 'providerId', 'officialWatchUrl', 'featured', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(movieId);
+    }
+
+    // Featured Hero Banners: readable by signed-in users, managed exclusively by Admins
+    match /banners/{bannerId} {
+      allow get: if isSignedIn() && isValidId(bannerId);
+      allow list: if isSignedIn();
+      allow create: if isAdmin() &&
+                       isValidId(bannerId) &&
+                       incoming().keys().hasAll(['title', 'imageUrl', 'contentId', 'active', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['title', 'subtitle', 'imageUrl', 'contentId', 'active', 'createdAt', 'updatedAt']) &&
+                       isValidHeroBanner(incoming());
+      allow update: if isAdmin() &&
+                       isValidId(bannerId) &&
+                       isValidHeroBanner(incoming()) &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['title', 'subtitle', 'imageUrl', 'contentId', 'active', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(bannerId);
+    }
+
+    // User Content Reports: owner creates & reads own; admins read, resolve, delete
+    match /reports/{reportId} {
+      allow get: if isSignedIn() && isValidId(reportId) && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow create: if isSignedIn() &&
+                       isValidId(reportId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().status == 'OPEN' &&
+                       incoming().keys().hasAll(['userId', 'contentId', 'contentTitle', 'reason', 'status', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'contentId', 'contentTitle', 'reason', 'status', 'createdAt', 'updatedAt']) &&
+                       isValidContentReport(incoming());
+      allow update: if isAdmin() &&
+                       isValidId(reportId) &&
+                       isValidContentReport(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(reportId);
+    }
+  }
+}

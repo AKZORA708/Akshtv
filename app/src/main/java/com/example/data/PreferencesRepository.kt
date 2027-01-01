@@ -30,6 +30,16 @@ class PreferencesRepository(private val context: Context) {
         val FX_VIGNETTE = booleanPreferencesKey("fx_vignette")
         val FX_AUTOPLAY = booleanPreferencesKey("fx_autoplay")
         val FX_DATA_SAVER = booleanPreferencesKey("fx_data_saver")
+        val ONBOARDING_DONE = booleanPreferencesKey("onboarding_done")
+        val PREFERRED_LANGUAGE = stringPreferencesKey("preferred_language")
+    }
+
+    val hasCompletedOnboarding: Flow<Boolean> = context.akshxDataStore.data.map { prefs ->
+        prefs[Keys.ONBOARDING_DONE] ?: false
+    }
+
+    val preferredLanguage: Flow<String> = context.akshxDataStore.data.map { prefs ->
+        prefs[Keys.PREFERRED_LANGUAGE] ?: "en"
     }
 
     val favoriteIds: Flow<Set<String>> = context.akshxDataStore.data.map { prefs ->
@@ -61,6 +71,18 @@ class PreferencesRepository(private val context: Context) {
             autoPlayOnSelect = prefs[Keys.FX_AUTOPLAY] ?: true,
             compactDataMode = prefs[Keys.FX_DATA_SAVER] ?: false
         )
+    }
+
+    suspend fun setOnboardingCompleted(completed: Boolean = true) {
+        context.akshxDataStore.edit { prefs ->
+            prefs[Keys.ONBOARDING_DONE] = completed
+        }
+    }
+
+    suspend fun setPreferredLanguage(code: String) {
+        context.akshxDataStore.edit { prefs ->
+            prefs[Keys.PREFERRED_LANGUAGE] = code
+        }
     }
 
     suspend fun toggleFavorite(channelId: String) {

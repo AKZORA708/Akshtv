@@ -488,7 +488,7 @@ fun DeveloperSplashScreen(
                 )
                 Spacer(Modifier.width(7.dp))
                 Text(
-                    text = "AKSHXTV",
+                    text = "AKSHTV",
                     fontFamily = JetBrainsMonoFontFamily,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 11.sp,
@@ -618,8 +618,21 @@ fun DeveloperSplashScreen(
             Spacer(Modifier.height(26.dp))
 
             // Integrated app brand mark flowing directly into startup
-            Box(modifier = Modifier.graphicsLayer { alpha = appMarkAlpha.value * 0.92f }) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.graphicsLayer { alpha = appMarkAlpha.value * 0.94f }
+            ) {
                 BrandWordmark()
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = stringResource(R.string.splash_universe),
+                    fontFamily = PlusJakartaFontFamily,
+                    fontWeight = FontWeight.Normal,
+                    fontSize = 12.sp,
+                    letterSpacing = 1.4.sp,
+                    color = HoloIceCyan.copy(alpha = 0.78f),
+                    textAlign = TextAlign.Center
+                )
             }
         }
     }

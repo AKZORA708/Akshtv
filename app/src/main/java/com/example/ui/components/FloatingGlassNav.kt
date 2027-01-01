@@ -22,14 +22,16 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.Explore
-import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.LiveTv
-import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.outlined.PersonOutline
+import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.Explore
-import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.LiveTv
+import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -42,24 +44,37 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.example.data.NavTab
+import com.example.R
+import com.example.domain.model.MainTab
 import com.example.ui.theme.LocalGlassPalette
 import com.example.ui.theme.MistSecondary
 
-private fun tabIcons(tab: NavTab): Pair<ImageVector, ImageVector> = when (tab) {
-    NavTab.LIVE -> Icons.Rounded.LiveTv to Icons.Outlined.LiveTv
-    NavTab.EXPLORE -> Icons.Rounded.Explore to Icons.Outlined.Explore
-    NavTab.SAVED -> Icons.Rounded.Favorite to Icons.Outlined.FavoriteBorder
-    NavTab.STUDIO -> Icons.Rounded.AutoAwesome to Icons.Outlined.AutoAwesome
+private fun ottTabIcons(tab: MainTab): Pair<ImageVector, ImageVector> = when (tab) {
+    MainTab.HOME -> Icons.Rounded.Home to Icons.Outlined.Home
+    MainTab.EXPLORE -> Icons.Rounded.Explore to Icons.Outlined.Explore
+    MainTab.OTT_HUB -> Icons.Rounded.LiveTv to Icons.Outlined.LiveTv
+    MainTab.MY_LIST -> Icons.Rounded.Bookmark to Icons.Outlined.BookmarkBorder
+    MainTab.PROFILE -> Icons.Rounded.Person to Icons.Outlined.PersonOutline
+}
+
+@Composable
+private fun ottTabLabel(tab: MainTab): String = when (tab) {
+    MainTab.HOME -> stringResource(R.string.nav_home)
+    MainTab.EXPLORE -> stringResource(R.string.nav_explore)
+    MainTab.OTT_HUB -> stringResource(R.string.nav_ott)
+    MainTab.MY_LIST -> stringResource(R.string.nav_mylist)
+    MainTab.PROFILE -> stringResource(R.string.nav_profile)
 }
 
 @Composable
 fun FloatingGlassBottomBar(
-    currentTab: NavTab,
-    onSelectTab: (NavTab) -> Unit,
+    currentTab: MainTab,
+    onSelectTab: (MainTab) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalGlassPalette.current
@@ -68,7 +83,7 @@ fun FloatingGlassBottomBar(
         modifier = modifier
             .fillMaxWidth()
             .windowInsetsPadding(WindowInsets.navigationBars)
-            .padding(horizontal = 16.dp, vertical = 10.dp)
+            .padding(horizontal = 12.dp, vertical = 10.dp)
     ) {
         GlassCard(
             shape = RoundedCornerShape(30.dp),
@@ -81,13 +96,14 @@ fun FloatingGlassBottomBar(
                 horizontalArrangement = Arrangement.SpaceEvenly,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 6.dp)
+                    .padding(horizontal = 6.dp, vertical = 6.dp)
             ) {
-                NavTab.entries.forEach { tab ->
+                MainTab.entries.forEach { tab ->
                     val selected = tab == currentTab
-                    val (activeIcon, inactiveIcon) = tabIcons(tab)
+                    val (activeIcon, inactiveIcon) = ottTabIcons(tab)
+                    val label = ottTabLabel(tab)
                     val tint by animateColorAsState(
-                        targetValue = if (selected) palette.primary else MistSecondary,
+                        targetValue = if (selected) palette.secondary else MistSecondary,
                         animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
                         label = "nav_tint_${tab.route}"
                     )
@@ -102,7 +118,7 @@ fun FloatingGlassBottomBar(
                                 if (selected) {
                                     Brush.linearGradient(
                                         listOf(
-                                            palette.primary.copy(alpha = 0.22f),
+                                            palette.primary.copy(alpha = 0.24f),
                                             palette.secondary.copy(alpha = 0.16f)
                                         )
                                     )
@@ -119,15 +135,17 @@ fun FloatingGlassBottomBar(
                     ) {
                         Icon(
                             imageVector = if (selected) activeIcon else inactiveIcon,
-                            contentDescription = tab.label,
+                            contentDescription = label,
                             tint = tint,
                             modifier = Modifier.size(22.dp)
                         )
                         Spacer(Modifier.height(2.dp))
                         Text(
-                            text = tab.label,
+                            text = label,
                             style = MaterialTheme.typography.labelSmall,
                             color = tint,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
                         )
                     }
@@ -139,8 +157,8 @@ fun FloatingGlassBottomBar(
 
 @Composable
 fun GlassNavigationRail(
-    currentTab: NavTab,
-    onSelectTab: (NavTab) -> Unit,
+    currentTab: MainTab,
+    onSelectTab: (MainTab) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalGlassPalette.current
@@ -150,41 +168,44 @@ fun GlassNavigationRail(
             .windowInsetsPadding(WindowInsets.statusBars)
             .windowInsetsPadding(WindowInsets.navigationBars)
             .padding(12.dp)
-            .width(84.dp)
+            .width(88.dp)
             .fillMaxHeight()
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier.padding(vertical = 18.dp, horizontal = 8.dp)
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            modifier = Modifier.padding(vertical = 18.dp, horizontal = 6.dp)
         ) {
-            NavTab.entries.forEach { tab ->
+            MainTab.entries.forEach { tab ->
                 val selected = tab == currentTab
-                val (activeIcon, inactiveIcon) = tabIcons(tab)
-                val tint = if (selected) palette.primary else MistSecondary
+                val (activeIcon, inactiveIcon) = ottTabIcons(tab)
+                val label = ottTabLabel(tab)
+                val tint = if (selected) palette.secondary else MistSecondary
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(18.dp))
                         .background(
-                            if (selected) palette.primary.copy(alpha = 0.18f) else Color.Transparent
+                            if (selected) palette.primary.copy(alpha = 0.20f) else Color.Transparent
                         )
                         .clickable(role = Role.Tab, onClick = { onSelectTab(tab) })
-                        .padding(vertical = 10.dp)
+                        .padding(vertical = 10.dp, horizontal = 4.dp)
                         .testTag("rail_tab_${tab.route}")
                 ) {
                     Icon(
                         imageVector = if (selected) activeIcon else inactiveIcon,
-                        contentDescription = tab.label,
+                        contentDescription = label,
                         tint = tint,
                         modifier = Modifier.size(22.dp)
                     )
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        text = tab.label,
+                        text = label,
                         style = MaterialTheme.typography.labelSmall,
-                        color = tint
+                        color = tint,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
             }

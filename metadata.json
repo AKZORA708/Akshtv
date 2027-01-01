@@ -1,6 +1,6 @@
 {
-  "name": "AkshxTV",
-  "description": "Glassmorphic live TV streaming app featuring Indian and global free-to-air channels, animated glass UI, real HLS playback, country/category filters, search, and favorites.",
+  "name": "AKSHTV",
+  "description": "One App. Endless Entertainment. Futuristic OTT content discovery, legal streaming hub, free entertainment zone, watchlist sync, and Media3 player powered by Firebase and TMDB.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

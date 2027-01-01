@@ -1,0 +1,145 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated AKSHTV user profile and preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID." },
+        "name": { "type": "string", "description": "Display name." },
+        "email": { "type": "string", "description": "User email from Google Sign-In." },
+        "avatarUrl": { "type": "string", "description": "Optional profile avatar URL." },
+        "preferredLanguage": { "type": "string", "enum": ["en", "hi", "ta", "te", "mr"] },
+        "favouriteGenres": { "type": "array", "description": "Bounded list of genre names (max 10)." },
+        "notificationsEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "name", "email", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "MovieItem": {
+      "title": "MovieItem",
+      "description": "Admin-managed or licensed OTT catalog title metadata.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["MOVIE", "SERIES", "LIVE", "DOCUMENTARY"] },
+        "posterUrl": { "type": "string" },
+        "backdropUrl": { "type": "string" },
+        "streamUrl": { "type": "string" },
+        "trailerUrl": { "type": "string" },
+        "releaseYear": { "type": "integer" },
+        "runtimeMinutes": { "type": "integer" },
+        "rating": { "type": "number" },
+        "ratingSource": { "type": "string" },
+        "genres": { "type": "array" },
+        "director": { "type": "string" },
+        "language": { "type": "string" },
+        "accessType": { "type": "string", "enum": ["FREE", "SUBSCRIPTION", "RENT", "LINK_ONLY"] },
+        "providerId": { "type": "string" },
+        "officialWatchUrl": { "type": "string" },
+        "featured": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "mediaType", "releaseYear", "accessType", "createdBy", "createdAt", "updatedAt"]
+    },
+    "HeroBanner": {
+      "title": "HeroBanner",
+      "description": "Featured promotional banner managed by admins.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "contentId": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "imageUrl", "contentId", "active", "createdAt", "updatedAt"]
+    },
+    "WatchlistEntry": {
+      "title": "WatchlistEntry",
+      "description": "User saved movie, series, or free live channel.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "contentId": { "type": "string" },
+        "title": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["MOVIE", "SERIES", "LIVE", "DOCUMENTARY"] },
+        "posterUrl": { "type": "string" },
+        "backdropUrl": { "type": "string" },
+        "releaseYear": { "type": "integer" },
+        "rating": { "type": "number" },
+        "accessType": { "type": "string", "enum": ["FREE", "SUBSCRIPTION", "RENT", "LINK_ONLY"] },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "contentId", "title", "mediaType", "accessType", "addedAt"]
+    },
+    "WatchHistoryEntry": {
+      "title": "WatchHistoryEntry",
+      "description": "Synced playback progress for Continue Watching.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "contentId": { "type": "string" },
+        "title": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["MOVIE", "SERIES", "LIVE", "DOCUMENTARY"] },
+        "posterUrl": { "type": "string" },
+        "streamUrl": { "type": "string" },
+        "progressMs": { "type": "integer" },
+        "durationMs": { "type": "integer" },
+        "lastWatchedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "contentId", "title", "mediaType", "progressMs", "durationMs", "lastWatchedAt"]
+    },
+    "ContentReport": {
+      "title": "ContentReport",
+      "description": "User-submitted broken link or content issue report.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "contentId": { "type": "string" },
+        "contentTitle": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "RESOLVED", "DISMISSED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "contentId", "contentTitle", "reason", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and preferences strictly isolated by owner UID."
+    },
+    "/users/{userId}/watchlist/{contentId}": {
+      "schema": { "$ref": "#/entities/WatchlistEntry" },
+      "description": "Personal watchlist items synced per user."
+    },
+    "/users/{userId}/history/{contentId}": {
+      "schema": { "$ref": "#/entities/WatchHistoryEntry" },
+      "description": "Viewing progress and recently watched items per user."
+    },
+    "/movies/{movieId}": {
+      "schema": { "$ref": "#/entities/MovieItem" },
+      "description": "Catalog metadata managed by admins and readable by signed-in users."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/HeroBanner" },
+      "description": "Featured hero banners managed by admins."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ContentReport" },
+      "description": "User content issue reports reviewed by admins."
+    },
+    "/admins/{adminId}": {
+      "schema": "object",
+      "description": "Server-managed administrator role records; client writes forbidden."
+    }
+  }
+}
